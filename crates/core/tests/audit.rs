@@ -77,6 +77,8 @@ fn totals() {
     v.reverse();
     let r = audit(v).unwrap();
     assert_eq!(r.leads, 128);
+    assert_eq!(r.gaps, [8, 4, 5]);
+    assert_eq!(r.risk_cents, 1116550);
     assert_eq!(
         r.risk_cents,
         r.findings.iter().map(|f| f.risk_cents).sum::<u64>()

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Handoff Ledger — Lead reconciliation | ARG Core Solutions</title>
+<meta name="description" content="Audit Form, CRM, Calendar and Stripe exports for dropped leads, missing bookings and unmatched payments. Calculate unpaid quotes locally in your browser.">
+<meta property="og:title" content="Handoff Ledger by ARG Core Solutions">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Follow each enquiry from form submission to payment. See which handoffs failed and how much is at risk.">
+<meta property="og:image" content="https://raw.githubusercontent.com/akhilgurrala1-hub/handoff-ledger/main/docs/screenshots/desktop.png">
+<meta property="og:url" content="https://argcoresolutions.com/tools/handoff-ledger">
+<link rel="canonical" href="https://argcoresolutions.com/tools/handoff-ledger">
+<link rel="icon" href="./icon.svg">
+<link rel="stylesheet" href="./style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Handoff Ledger","operatingSystem":"Web","applicationCategory":"BusinessApplication","author":{"@type":"Organization","name":"ARG Core Solutions"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<header><nav><div class="brand"><img src="./icon.svg" width="35" height="35" alt="">ARG Core Solutions</div>
+<a href="https://argcoresolutions.com?utm_source=github&amp;utm_medium=tool&amp;utm_campaign=handoff-ledger" target="_blank" rel="noopener">Work with ARG ↗</a></nav></header>
+<main>
+<section class="intro">
+<div><h1>Handoff Ledger</h1><p>Trace each enquiry from form submission to payment.</p></div>
+<div class="actions">
+<button id="help">File format</button>
+<button id="upload"><svg viewBox="0 0 20 20"><path d="M10 13V2m-5 5 5-5 5 5M2 12v5h16v-5"/></svg>Import files</button>
+<input type="file" id="files" hidden multiple accept=".csv,.json">
+</div></section>
+<aside id="error" role="alert" hidden></aside>
+<div class="status"><span id="source">Loading local engine…</span><button id="reset" hidden>Load demo</button><span id="timing" role="status"></span></div>
+<section class="summary">
+<div class="total"><h2>Revenue at risk</h2><strong id="amount">—</strong><p id="unpaid"></p><div class="metrics"><span>Events <b id="events"></b></span><span>Findings <b id="issues"></b></span></div></div>
+<div class="flow"><div class="caption"><h2>Handoff flow</h2><small>Unique IDs per stage</small></div>
+<div id="chart"></div></div>
+</section>
+<section class="ledger">
+<div class="toolbar"><h2>Audit ledger</h2><div class="actions"><button id="export" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 20 20"><path d="M10 2v11m-5-5 5 5 5-5M2 13v4h16v-4"/></svg>Export report</button>
+<div id="menu" hidden><button id="md">Markdown</button><button id="json">JSON</button></div></div></div>
+<div class="filters"><div id="tabs"><button aria-pressed="true">All findings</button><button>At risk</button><button>Gaps</button><button>Duplicates</button><button>Timing</button></div>
+<input type="search" placeholder="Search lead ID" aria-label="Search lead ID" id="query"></div>
+<table><thead><tr><th>Lead ID</th><th>Finding</th><th>Stage</th><th>Evidence</th><th>At risk (USD)</th></tr></thead><tbody></tbody></table>
+<p id="empty" hidden>No matching findings</p>
+</section>
+<footer>Powered by ARG Core Solutions <span>Local processing · Rust / WASM</span></footer>
+</main>
+<dialog><form method="dialog"><button>Close</button></form><h2>Import your exports</h2>
+<p>Drop one or more CSV files or JSON arrays anywhere. Select all four stages together. Each import replaces the current audit and stays on this device.</p>
+<pre>lead_id,stage,timestamp,amount_cents
+HV-1,form,1796083200,42550
+HV-1,crm,1796083242,42550
+HV-1,calendar,1796083284,42550
+HV-1,stripe,1796083326,42550</pre>
+<p>Use one shared ID per job, Unix seconds for sync time and whole USD cents. Use the quoted amount on form rows. A Stripe row means paid in full.</p>
+<p>Include only jobs due for payment. Check gaps against webhook logs. Delays over 300 seconds and clock reversals over 120 seconds are flagged.</p>
+<button id="example">Download demo CSV</button></dialog>
+<div id="drop" hidden>Drop CSV or JSON files here</div>
+</body></html>

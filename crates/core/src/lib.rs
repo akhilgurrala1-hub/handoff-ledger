@@ -46,6 +46,7 @@ pub struct Report {
     pub rows: usize,
     pub leads: usize,
     pub counts: [usize; 4],
+    pub gaps: [usize; 3],
     pub risk_cents: u64,
     pub findings: Vec<Finding>,
 }
@@ -143,6 +144,9 @@ pub fn audit(events: Vec<Event>) -> Result<Report, String> {
                 continue;
             }
             report.counts[i] += 1;
+            if i < 3 && !has(i + 1) {
+                report.gaps[i] += 1;
+            }
             if s.count > 1 {
                 flag(i, "Duplicate", format!("{} records", s.count), 0)
             }

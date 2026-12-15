@@ -1,0 +1,28 @@
+name: CI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install Rust components
+        run: |
+          rustup update stable --no-self-update
+          rustup default stable
+          rustup component add clippy rustfmt
+          rustup target add wasm32-unknown-unknown
+      - run: cargo fmt --check
+      - run: cargo check --locked --all-targets
+      - run: cargo clippy --all-targets -- -D warnings
+      - run: cargo test --locked
+      - name: Install verified wasm-bindgen CLI
+        run: |
+          archive=wasm-bindgen-0.2.130-x86_64-unknown-linux-musl
+          curl -fsSL "https://github.com/wasm-bindgen/wasm-bindgen/releases/download/0.2.130/$archive.tar.gz" -o cli.tar.gz
+          echo '9687f3bb551b9f66f37ed32a40d7913a00f7962db653054e56857bc306c3227f  cli.tar.gz' | sha256sum -c -
+          tar -xzf cli.tar.gz
+          echo "$PWD/$archive" >> "$GITHUB_PATH"
+      - name: Build WASM and web client
+        run: sh build.sh
